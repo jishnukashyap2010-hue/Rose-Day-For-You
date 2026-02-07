@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Rose Day 🌹</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+:root {
+    --bg1: #ffd1dc;
+    --bg2: #ff4d6d;
+    --card: rgba(255,255,255,0.9);
+    --text: #444;
+    --accent: #ff4d6d;
+    --glow: rgba(255,77,109,0.6);
+}
+
+body.night {
+    --bg1: #0f0812;
+    --bg2: #2a0f1f;
+    --card: rgba(40,20,40,0.92);
+    --text: #f5eaea;
+    --accent: #ff8fab;
+    --glow: rgba(255,143,171,0.7);
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    height: 100vh;
+    font-family: 'Poppins', sans-serif;
+    background: radial-gradient(circle at top, var(--bg1), var(--bg2));
+    overflow: hidden;
+    transition: background 0.8s ease;
+}
+
+/* INTRO */
+#intro {
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(135deg, #ff758c, #ff7eb3);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    z-index: 10;
+}
+
+.tap-rose {
+    width: 150px;
+    cursor: pointer;
+    animation: heartbeat 1.6s infinite;
+}
+
+@keyframes heartbeat {
+    0%,100% { transform: scale(1); }
+    50% { transform: scale(1.12); }
+}
+
+/* HEADER */
+.header {
+    position: absolute;
+    top: 28px;
+    width: 100%;
+    text-align: center;
+    font-size: 34px;
+    font-weight: 600;
+    color: white;
+    animation: glow 2.5s infinite alternate;
+}
+
+@keyframes glow {
+    from { text-shadow: 0 0 10px #fff; }
+    to { text-shadow: 0 0 30px var(--accent); }
+}
+
+/* THEME TOGGLE */
+.theme-toggle {
+    position: absolute;
+    top: 22px;
+    right: 28px;
+    width: 70px;
+    height: 36px;
+    background: rgba(255,255,255,0.3);
+    border-radius: 30px;
+    display: flex;
+    align-items: center;
+    padding: 4px;
+    cursor: pointer;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+}
+
+.toggle-circle {
+    width: 28px;
+    height: 28px;
+    background: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    transition: transform 0.5s ease;
+}
+
+body.night .toggle-circle {
+    transform: translateX(34px);
+}
+
+/* CARD */
+#card {
+    display: none;
+    height: 100%;
+    padding: 80px 60px 60px;
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 40px;
+    align-items: center;
+}
+
+/* TEXT */
+.text-box {
+    background: var(--card);
+    padding: 42px;
+    border-radius: 26px;
+    color: var(--text);
+    box-shadow: 0 35px 70px rgba(0,0,0,0.3);
+}
+
+.name {
+    font-size: 28px;
+    color: var(--accent);
+    opacity: 0;
+    animation: fadeIn 2s forwards;
+    animation-delay: 1s;
+}
+
+@keyframes fadeIn {
+    to { opacity: 1; }
+}
+
+.message {
+    margin-top: 22px;
+    font-size: 18px;
+    line-height: 1.8;
+    min-height: 130px;
+}
+
+.cursor {
+    display: inline-block;
+    width: 2px;
+    height: 18px;
+    background: var(--accent);
+    animation: blink 1s infinite;
+}
+
+@keyframes blink {
+    50% { opacity: 0; }
+}
+
+.from {
+    margin-top: 28px;
+    font-weight: 500;
+    color: var(--accent);
+}
+
+/* ROSE */
+.rose-container {
+    position: relative;
+    display: flex;
+    justify-content: center;
+}
+
+.glow {
+    position: absolute;
+    width: 380px;
+    height: 380px;
+    background: radial-gradient(circle, var(--glow), transparent 70%);
+    filter: blur(30px);
+    animation: glowPulse 3s infinite;
+}
+
+@keyframes glowPulse {
+    50% { opacity: 1; }
+}
+
+.svg-rose {
+    width: 300px;
+    animation: float 4s ease-in-out infinite;
+}
+
+@keyframes float {
+    50% { transform: translateY(-20px); }
+}
+</style>
+</head>
+
+<body>
+
+<!-- INTRO -->
+<div id="intro">
+    <h2>Tap the rose 🌹</h2>
+    <svg class="tap-rose" viewBox="0 0 200 200">
+        <circle cx="100" cy="100" r="45" fill="#ff4d6d"/>
+        <circle cx="80" cy="90" r="35" fill="#ff6f91"/>
+        <circle cx="120" cy="90" r="35" fill="#ff6f91"/>
+        <circle cx="100" cy="120" r="35" fill="#ff85a1"/>
+    </svg>
+</div>
+<!-- MIDDLE INTERACTIVE PAGE -->
+<div id="middle" style="
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    color: white;
+    text-align: center;
+    z-index: 9;
+    font-family: 'Poppins', sans-serif;
+">
+    <div style="
+        background: rgba(255,255,255,0.2);
+        padding: 40px;
+        border-radius: 25px;
+        backdrop-filter: blur(10px);
+        box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        animation: fadeUp 1s ease;
+        max-width: 500px;
+    ">
+        <p style="font-size: 20px; line-height: 1.7; margin-bottom: 25px;">
+            So it’s not that special,  
+            but I really hope you like it 🌸  
+            <br><br>
+            If you’re ready…
+        </p>
+
+        <button onclick="openFinalCard()" style="
+            background: white;
+            color: #ff4d6d;
+            border: none;
+            padding: 14px 30px;
+            font-size: 18px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: transform 0.3s, box-shadow 0.3s;
+        "
+        onmouseover="this.style.transform='scale(1.1)';this.style.boxShadow='0 10px 25px rgba(0,0,0,0.3)'"
+        onmouseout="this.style.transform='scale(1)';this.style.boxShadow='none'">
+            Click here 💖
+        </button>
+    </div>
+</div>
+
+
+<div class="header">Happy Rose Day, Sikharani 🌹</div>
+
+<div class="theme-toggle" onclick="toggleTheme()">
+    <div class="toggle-circle">🌞</div>
+</div>
+
+<div id="card">
+
+    <div class="text-box">
+        <div class="name">Sikharani ✨</div>
+        <div class="message" id="typedText"></div>
+        <div class="from">— From Jishnu 💖</div>
+    </div>
+
+    <div class="rose-container">
+        <div class="glow"></div>
+        <svg class="svg-rose" viewBox="0 0 200 400">
+            <rect x="95" y="160" width="10" height="200" fill="#2ecc71"/>
+            <ellipse cx="60" cy="260" rx="40" ry="20" fill="#27ae60" transform="rotate(-20 60 260)"/>
+            <ellipse cx="140" cy="300" rx="40" ry="20" fill="#27ae60" transform="rotate(20 140 300)"/>
+            <circle cx="100" cy="120" r="45" fill="#ff4d6d">
+                <animate attributeName="r" from="30" to="45" dur="2s" repeatCount="indefinite"/>
+            </circle>
+            <circle cx="80" cy="110" r="35" fill="#ff6f91"/>
+            <circle cx="120" cy="110" r="35" fill="#ff6f91"/>
+            <circle cx="100" cy="140" r="35" fill="#ff85a1"/>
+        </svg>
+    </div>
+</div>
+
+<script>
+const message =
+"Aji rose day hobo pare. But tumar smile tu rose ot ke besi dhuuniya. " +
+"Aji tu maniboe lagibo. So yea, always keep that beutiful smile ;)";
+
+document.querySelector('.tap-rose').onclick = () => {
+    // Hide intro page
+    intro.style.display = "none";
+    // Show middle interactive page
+    middle.style.display = "flex";
+};
+
+// Function to open the final card
+function openFinalCard() {
+    // Hide middle page
+    middle.style.display = "none";
+    // Show the final card
+    card.style.display = "grid";
+    // Start typing animation
+    typeText();
+}
+
+function typeText() {
+    let i = 0;
+    const speed = 35;
+    const box = document.getElementById("typedText");
+    box.innerHTML = "";
+
+    const cursor = document.createElement("span");
+    cursor.className = "cursor";
+    box.appendChild(cursor);
+
+    function typing() {
+        if (i < message.length) {
+            cursor.insertAdjacentText("beforebegin", message.charAt(i));
+            i++;
+            setTimeout(typing, speed);
+        }
+    }
+    typing();
+}
+
+function toggleTheme() {
+    document.body.classList.toggle("night");
+    document.querySelector(".toggle-circle").textContent =
+        document.body.classList.contains("night") ? "🌙" : "🌞";
+}
+</script>
+
+</body>
+</html>
